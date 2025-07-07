@@ -23,12 +23,12 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center px-4">
+    <main className="min-h-screen bg-gradient-to-b from-indigo-50 to-white flex items-center justify-center px-4">
       <form
         onSubmit={submit}
-        className="bg-white shadow-xl rounded-xl p-8 max-w-sm w-full space-y-4"
+        className="bg-white border border-indigo-100 shadow-xl rounded-xl p-8 max-w-md w-full space-y-4"
       >
-        <h2 className="text-2xl font-bold text-center text-green-700">Create an Account</h2>
+        <h2 className="text-2xl font-bold text-center text-indigo-700">Create Account</h2>
 
         {err && (
           <p className="text-sm text-red-600 text-center bg-red-100 p-2 rounded">
@@ -41,7 +41,7 @@ export default function Register() {
           placeholder="Username"
           value={u}
           onChange={(e) => setU(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
         />
 
         <input
@@ -49,13 +49,13 @@ export default function Register() {
           placeholder="Password"
           value={p}
           onChange={(e) => setP(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
         />
 
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
         >
           <option value="user">User</option>
           <option value="admin">Admin</option>
@@ -63,11 +63,15 @@ export default function Register() {
 
         <button
           type="submit"
-          className="w-full py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition"
+          className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition"
         >
-          Sign Up
+          Register
         </button>
+
+        <p className="text-sm text-center text-gray-500">
+          Already have an account? <a href="/login" className="text-indigo-600 hover:underline">Log in</a>
+        </p>
       </form>
-    </div>
+    </main>
   );
 }
