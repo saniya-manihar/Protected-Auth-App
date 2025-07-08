@@ -64,8 +64,11 @@ export async function middleware(req) {
   }
 
   if (pathname.startsWith('/admin') && user.role !== 'admin') {
-    return NextResponse.redirect(new URL('/dashboard', req.url));
+    const url = new URL('/dashboard', req.url);
+    url.searchParams.set('unauthorized', 'true');
+    return NextResponse.redirect(url);
   }
+  
 
   return NextResponse.next();
 }
